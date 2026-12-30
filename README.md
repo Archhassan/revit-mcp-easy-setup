@@ -1,33 +1,39 @@
-# Revit MCP 2027 Easy Setup
+# Revit MCP Easy Setup (2023 to 2027)
 
-A small setup helper by **[Hassan](https://github.com/Archhassan)** that installs the [Revit MCP add-in by LuDattilo](https://github.com/LuDattilo/revit-mcp-server) on **Revit 2027** and links it to Claude Desktop.
+A small setup helper by **[Hassan](https://github.com/Archhassan)** that installs the [Revit MCP add-in by LuDattilo](https://github.com/LuDattilo/revit-mcp-server) on **Revit 2023 to 2027** and links it to Claude Desktop.
 
 [العربية](#العربية)
 
 > [!IMPORTANT]
-> The connector itself is not Hassan's work. It belongs to [LuDattilo/revit-mcp-server](https://github.com/LuDattilo/revit-mcp-server) and the projects before it. Hassan's addition is the helper in this repository: install, link and uninstall.
+> The connector itself is not Hassan's work. It belongs to [LuDattilo/revit-mcp-server](https://github.com/LuDattilo/revit-mcp-server) and the projects before it. Hassan's addition is the helper in this repository: install, link, go back and uninstall.
 
 ## Why this exists
 
-The original project supports Revit 2027 in its source code, but its v2.2.1 release has no ready-made file for 2027, so you have to build it yourself. This helper does that for you. The repository stays small because it downloads the original from its own page instead of keeping a copy.
+The original project supports Revit 2023 to 2027. Its v2.2.1 release has ready-made files for 2023 to 2026, but not for 2027, so for 2027 you have to build it yourself. This helper does it all the same way for you: it downloads the ready-made file, or builds the add-in for 2027. The repository stays small because it downloads the original from its own page instead of keeping a copy.
 
 ## What you need
 
-- Windows 10 or 11, 64-bit, with Revit 2027
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Windows 10 or 11, 64-bit, with Revit 2023, 2024, 2025, 2026 or 2027
+- For Revit 2027 only: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Claude Desktop](https://claude.ai/download)
 - An internet connection during installation
 
 ## Install
 
 1. Choose **Code > Download ZIP** on this page and extract it.
-2. Save your work and close Revit.
-3. Run `INSTALL.bat` and wait for `DONE`.
+2. Save your work and close the Revit version you want to install for. Other versions may stay open.
+3. Run `INSTALL.bat`, type the Revit version if it asks, and wait for `DONE`.
 4. Quit Claude Desktop from its icon near the clock, then run `CONNECT.bat`.
-5. Open Revit 2027, go to **Add-Ins** and press **Revit MCP Switch**.
+5. Open Revit, go to **Add-Ins** and press **Revit MCP Switch**.
 6. Open Claude Desktop and ask it something about your open model.
 
-An earlier version of the add-in is moved to a `backup-...` folder beside the scripts. `CONNECT.bat` keeps your other Claude settings and saves a copy of the settings file before changing it.
+To add another Revit version, run `INSTALL.bat` again and choose it. Each version is separate, and one Claude link serves them all.
+
+An earlier version of the add-in is kept in `%LOCALAPPDATA%\RevitMcpEasySetup\backups`. To go back to it, close that Revit version and run `RESTORE.bat`. `CONNECT.bat` keeps your other Claude settings and saves a copy of the settings file before changing it.
+
+## Two Revit versions open together
+
+Claude works with one Revit at a time. Turn on **Revit MCP Switch** only in the version you want to use, and turn it off in the other one first.
 
 ## Safety
 
@@ -36,11 +42,11 @@ An earlier version of the add-in is moved to a `backup-...` folder beside the sc
 
 The helper switches off seven commands that delete things or run code: `send_code_to_revit`, `delete_element`, `delete_selection`, `delete_schedule`, `delete_workset`, `purge_unused` and `wipe_empty_tags`. `CONNECT.bat` asks whether to turn on `send_code_to_revit`; answer `N` if you are not sure. The others can be turned on in the add-in's **Settings** in Revit.
 
-Downloads are fixed to version 2.2.1 of the original project, and the ready-made server file is checked against a known fingerprint (SHA-256).
+Downloads are fixed to version 2.2.1 of the original project, and the ready-made files are checked against known fingerprints (SHA-256).
 
 ## Uninstall
 
-Close Revit and run `UNINSTALL.bat`. Then remove the `revit-mcp` entry from Claude Desktop under **Settings > Developer > Edit Config**.
+Close Revit and run `UNINSTALL.bat`. If the add-in is still installed for another version, close Claude Desktop and run `CONNECT.bat`. If not, remove the `revit-mcp` entry from Claude Desktop under **Settings > Developer > Edit Config**.
 
 ## If something fails
 
@@ -61,29 +67,35 @@ This is an independent project, not affiliated with Autodesk or Anthropic.
 
 ## العربية
 
-أداة صغيرة من إعداد **[حسن](https://github.com/Archhassan)** تثبّت [موصل Revit MCP من LuDattilo](https://github.com/LuDattilo/revit-mcp-server) على **Revit 2027** وتربطه ببرنامج Claude Desktop.
+أداة صغيرة من إعداد **[حسن](https://github.com/Archhassan)** تثبّت [موصل Revit MCP من LuDattilo](https://github.com/LuDattilo/revit-mcp-server) على **Revit من 2023 إلى 2027** وتربطه ببرنامج Claude Desktop.
 
-**الموصل نفسه ليس من عمل حسن**، بل هو لمشروع [LuDattilo/revit-mcp-server](https://github.com/LuDattilo/revit-mcp-server) والمشاريع التي سبقته. إضافة حسن هي أداة التنصيب والربط والإزالة الموجودة هنا.
+**الموصل نفسه ليس من عمل حسن**، بل هو لمشروع [LuDattilo/revit-mcp-server](https://github.com/LuDattilo/revit-mcp-server) والمشاريع التي سبقته. إضافة حسن هي أداة التنصيب والربط والاسترجاع والإزالة الموجودة هنا.
 
 ### لماذا هذه الأداة؟
 
-المشروع الأصلي يدعم Revit 2027 في الكود، لكن إصداره 2.2.1 لا يحتوي ملفاً جاهزاً لنسخة 2027، فيحتاج المستخدم أن يبنيه بنفسه. هذه الأداة تقوم بذلك عنه. وهي خفيفة لأنها تنزّل الأصل من صفحته ولا تحتفظ بنسخة منه.
+المشروع الأصلي يدعم Revit من 2023 إلى 2027. إصداره 2.2.1 فيه ملفات جاهزة من 2023 إلى 2026، ولا يوجد فيه ملف جاهز لنسخة 2027، فيحتاج المستخدم أن يبنيه بنفسه. هذه الأداة تقوم بكل ذلك عنه: تنزّل الملف الجاهز، أو تبني نسخة 2027. وهي خفيفة لأنها تنزّل الأصل من صفحته ولا تحتفظ بنسخة منه.
 
 ### المتطلبات
 
-- ويندوز 10 أو 11 (64 بت) مع Revit 2027
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- ويندوز 10 أو 11 (64 بت) مع Revit 2023 أو 2024 أو 2025 أو 2026 أو 2027
+- لنسخة 2027 فقط: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Claude Desktop](https://claude.ai/download)
 - اتصال بالإنترنت أثناء التنصيب
 
 ### التنصيب
 
 1. من هذه الصفحة اختر **Code** ثم **Download ZIP**، وفك الضغط.
-2. احفظ عملك وأغلق Revit.
-3. شغّل `INSTALL.bat` وانتظر كلمة `DONE`.
+2. احفظ عملك وأغلق نسخة Revit التي تريد التنصيب عليها. يمكن أن تبقى النسخ الأخرى مفتوحة.
+3. شغّل `INSTALL.bat`، واكتب رقم النسخة إذا سألك، وانتظر كلمة `DONE`.
 4. أغلق Claude Desktop من أيقونته قرب الساعة، ثم شغّل `CONNECT.bat`.
-5. افتح Revit 2027، ومن تبويب **Add-Ins** اضغط **Revit MCP Switch**.
+5. افتح Revit، ومن تبويب **Add-Ins** اضغط **Revit MCP Switch**.
 6. افتح Claude Desktop واسأله عن الملف المفتوح.
+
+لإضافة نسخة أخرى شغّل `INSTALL.bat` مرة ثانية واخترها. كل نسخة منفصلة عن الأخرى، وربط واحد مع Claude يكفي للجميع.
+
+**الرجوع إلى النسخة السابقة:** أغلق نسخة Revit وشغّل `RESTORE.bat`.
+
+**إذا كانت نسختان مفتوحتين معاً:** يعمل Claude مع نسخة واحدة في كل مرة. شغّل **Revit MCP Switch** في النسخة التي تريدها فقط، وأطفئه في الأخرى أولاً.
 
 ### تنبيه مهم
 
@@ -93,7 +105,7 @@ This is an independent project, not affiliated with Autodesk or Anthropic.
 
 ### الإزالة
 
-أغلق Revit وشغّل `UNINSTALL.bat`، ثم احذف `revit-mcp` من إعدادات Claude Desktop في **Settings > Developer > Edit Config**.
+أغلق Revit وشغّل `UNINSTALL.bat`. إذا بقي الموصل منصّباً على نسخة أخرى فأغلق Claude Desktop وشغّل `CONNECT.bat`، وإلا فاحذف `revit-mcp` من إعدادات Claude Desktop في **Settings > Developer > Edit Config**.
 
 ### الحقوق
 
