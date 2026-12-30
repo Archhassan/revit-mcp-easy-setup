@@ -24,10 +24,10 @@ The original project supports Revit 2023 to 2027. Its v2.2.1 release has ready-m
 2. Save your work and close the Revit version you want to install for. Other versions may stay open.
 3. Run `INSTALL.bat`, type the Revit version if it asks, and wait for `DONE`.
 4. Quit Claude Desktop from its icon near the clock, then run `CONNECT.bat`.
-5. Open Revit, go to **Add-Ins** and press **Revit MCP Switch**.
+5. Open Revit, go to **Add-Ins** and press **Revit MCP Switch** once. It should say **Open Server**; if it says **Close Server**, press it again. The small **MCP Server** panel is not the switch.
 6. Open Claude Desktop and ask it something about your open model.
 
-To add another Revit version, run `INSTALL.bat` again and choose it. Each version is separate, and one Claude link serves them all.
+To add another Revit version, run `INSTALL.bat` again and choose it. Each version is separate, and one Claude link serves them all. Each time Revit starts, the add-in itself points that link to the version you just opened and keeps a copy of the old Claude settings.
 
 An earlier version of the add-in is kept in `%LOCALAPPDATA%\RevitMcpEasySetup\backups`. To go back to it, close that Revit version and run `RESTORE.bat`. `CONNECT.bat` keeps your other Claude settings and saves a copy of the settings file before changing it.
 
@@ -88,10 +88,10 @@ This is an independent project, not affiliated with Autodesk or Anthropic.
 2. احفظ عملك وأغلق نسخة Revit التي تريد التنصيب عليها. يمكن أن تبقى النسخ الأخرى مفتوحة.
 3. شغّل `INSTALL.bat`، واكتب رقم النسخة إذا سألك، وانتظر كلمة `DONE`.
 4. أغلق Claude Desktop من أيقونته قرب الساعة، ثم شغّل `CONNECT.bat`.
-5. افتح Revit، ومن تبويب **Add-Ins** اضغط **Revit MCP Switch**.
+5. افتح Revit، ومن تبويب **Add-Ins** اضغط **Revit MCP Switch** مرة واحدة. يجب أن تظهر رسالة **Open Server**، وإذا ظهرت **Close Server** فاضغطه مرة أخرى. اللوحة الصغيرة **MCP Server** ليست زر التشغيل.
 6. افتح Claude Desktop واسأله عن الملف المفتوح.
 
-لإضافة نسخة أخرى شغّل `INSTALL.bat` مرة ثانية واخترها. كل نسخة منفصلة عن الأخرى، وربط واحد مع Claude يكفي للجميع.
+لإضافة نسخة أخرى شغّل `INSTALL.bat` مرة ثانية واخترها. كل نسخة منفصلة عن الأخرى، وربط واحد مع Claude يكفي للجميع. وعند كل تشغيل لبرنامج Revit يحوّل الموصل هذا الربط بنفسه إلى النسخة التي فتحتها، ويحفظ نسخة من إعدادات Claude القديمة.
 
 **الرجوع إلى النسخة السابقة:** أغلق نسخة Revit وشغّل `RESTORE.bat`.
 
