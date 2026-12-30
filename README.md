@@ -18,6 +18,9 @@ The original project supports Revit 2023 to 2027. Its v2.2.1 release has ready-m
 - [Claude Desktop](https://claude.ai/download)
 - An internet connection during installation
 
+> [!NOTE]
+> Tried so far on Revit 2026 and 2027. The files for 2023 to 2025 come from the original project in the same way, but this helper has not been tried on those versions yet.
+
 ## Install
 
 1. Choose **Code > Download ZIP** on this page and extract it.
@@ -81,6 +84,8 @@ This is an independent project, not affiliated with Autodesk or Anthropic.
 - لنسخة 2027 فقط: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Claude Desktop](https://claude.ai/download)
 - اتصال بالإنترنت أثناء التنصيب
+
+**ملاحظة:** جُرّبت الأداة حتى الآن على Revit 2026 و2027. ملفات 2023 إلى 2025 تأتي من المشروع الأصلي بالطريقة نفسها، لكن الأداة لم تُجرَّب على هذه النسخ بعد.
 
 ### التنصيب
 
